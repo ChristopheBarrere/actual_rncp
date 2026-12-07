@@ -39,6 +39,15 @@ class CourseTests(TestCase):
             'Yoga débutant'
         )
 
+    def test_navigation_loads_bootstrap_javascript(self):
+
+        response = self.client.get(reverse('home'))
+
+        self.assertContains(
+            response,
+            'src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"'
+        )
+
     def test_course_detail_displays_course(self):
 
         response = self.client.get(
